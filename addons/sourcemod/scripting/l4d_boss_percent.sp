@@ -26,7 +26,7 @@ out what's going on :D Kinda makes my other plugins look bad huh :/
 #include <readyup>
 #include <witch_and_tankifier>
 
-#define PLUGIN_VERSION "3.2.6"
+#define PLUGIN_VERSION "3.2.7"
 
 public Plugin myinfo =
 {
@@ -692,7 +692,7 @@ Action Timer_UpdateReadyUpFooter(Handle timer)
 Action BossCmd(int client, int args)
 {
 	// Show our boss percents
-	if (client)
+	if (client && IsClientInGame(client))
 	{
 		PrintBossPercents(client);
 		RequestFrame(PrintCurrent, GetClientUserId(client));
@@ -704,7 +704,8 @@ Action BossCmd(int client, int args)
 void PrintCurrent(int userid)
 {
 	int client = GetClientOfUserId(userid);
-	if (client) FakeClientCommand(client, "sm_current");
+	if (client && IsClientInGame(client))
+		FakeClientCommand(client, "sm_current");
 }
 
 void ProcessBossString()
