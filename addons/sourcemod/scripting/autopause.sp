@@ -39,7 +39,7 @@ public Plugin myinfo =
     name = "L4D2 Auto-pause",
     author = "Darkid, Griffin, StarterX4, Forgetest, J.",
     description = "When a player disconnects due to crash, automatically pause the game. When they rejoin, give them a correct spawn timer.",
-    version = "2.4",
+    version = "2.4.1",
     url = "https://github.com/AoC-Gamers/L4D2-Competitive-Rework-Override"
 }
 
@@ -253,11 +253,11 @@ void Event_PlayerDisconnect(Event hEvent, char[] sEventName, bool dontBroadcast)
     if (strcmp(sAuthId, "BOT") == 0) 
         return;
 
-	if (!teamPlayers.ContainsKey(sAuthId)) 
+	int team;
+	if (!teamPlayers.GetValue(sAuthId, team))
 		return;
 
-	int team;
-	if (teamPlayers.GetValue(sAuthId, team) && team == L4D_TEAM_SURVIVOR && (!IsClientInGame(client) || !IsPlayerAlive(client)))
+	if (team == L4D_TEAM_SURVIVOR && (!IsClientInGame(client) || !IsPlayerAlive(client)))
 	{
 		if (convarDebug.BoolValue)
 		{
@@ -295,7 +295,8 @@ void Event_PlayerDisconnect(Event hEvent, char[] sEventName, bool dontBroadcast)
         }
     }
 
-	if (teamPlayers.GetValue(sAuthId, team) && team == L4D_TEAM_INFECTED)
+	// The cached team can outlive the player entity during disconnect.
+	if (team == L4D_TEAM_INFECTED && IsClientInGame(client) && IsValidEntity(client))
 	{
 		float fTimeLeft = L4D_GetPlayerSpawnTime(client);
 

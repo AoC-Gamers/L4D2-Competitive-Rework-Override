@@ -17,6 +17,8 @@ En `Event_PlayerDisconnect()`:
 
 - se eliminó la dependencia de `GetClientTeam(client)` durante el evento `player_disconnect`
 - ahora se usa el team cacheado en `teamPlayers`
+- el temporizador de Infectados se consulta mientras la entidad del jugador
+  siga disponible. La pausa por timeout sigue usando el equipo cacheado.
 
 ### Caso survivor muerto
 
