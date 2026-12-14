@@ -6,6 +6,7 @@
       ],
       "anticheat": [],
       "fixes": [
+        "l4d2_fix_changelevel",
         "l4d2_fix_team_shuffle",
         "l4d_votepoll_fix"
       ],
@@ -33,6 +34,7 @@
             "caster_assister.sp",
             "caster_system.sp",
             "l4d2_character_fix.sp",
+            "l4d2_fix_changelevel.sp",
             "l4d2_fix_team_shuffle.sp",
             "l4d2_hybrid_scoremod.sp",
             "l4d_boss_percent.sp",

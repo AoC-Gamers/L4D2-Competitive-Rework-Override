@@ -1,6 +1,6 @@
 # L4D2-Competitive-Rework-Override
 
-Conjunto de 14 plugins SourceMod que incorpora correcciones y extensiones para
+Conjunto de 15 plugins SourceMod que incorpora correcciones y extensiones para
 servidores de Left 4 Dead 2 basados en
 [L4D2-Competitive-Rework](https://github.com/SirPlease/L4D2-Competitive-Rework).
 
@@ -8,8 +8,12 @@ servidores de Left 4 Dead 2 basados en
 
 Instala el ZIP sobre un servidor con SourceMod y L4D2-Competitive-Rework. Copia
 el árbol `addons/sourcemod/` respetando las rutas. El paquete instala
-`match_vote.smx` directamente en `plugins/`, `l4d2_fix_team_shuffle.smx` y
+`match_vote.smx` directamente en `plugins/`, `l4d2_fix_changelevel.smx`,
+`l4d2_fix_team_shuffle.smx` y
 `l4d_votepoll_fix.smx` en `plugins/fixes/`, y los demás plugins en `plugins/optional/`.
+
+El [Fix Changelevel](docs/l4d2-fix-changelevel/README.md) anuncia la biblioteca
+`l4d2_fix_changelevel` y usa el gamedata de la instalación base.
 
 Hybrid Scoremod reúne `legacy`, `hybrid` y `zone` en
 `l4d2_hybrid_scoremod.smx`. Las configuraciones que cargaban la variante

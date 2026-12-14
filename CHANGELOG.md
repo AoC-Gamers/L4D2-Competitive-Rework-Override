@@ -4,13 +4,15 @@
 
 ### Añadido
 
+- **Fix Changelevel** anuncia `l4d2_fix_changelevel` para que otros plugins detecten el fix sin recorrer los plugins cargados.
+
 - **ReadyUp** admite la preparación en cooperativo.
 - **Traducciones** incorpora frases compatibles en portugués brasileño y chino.
 
 ### Cambiado
 
 - **SpecHUD** muestra la latencia de cada jugador y los puntos y porcentajes del bonus. El reingreso de espectadores se difiere brevemente al pasar a live.
-- **Distribución** los ZIP nuevos usan el prefijo `l4d2-competitive-rework-override-` en los mismos canales. El instalador incluye las fuentes de los 14 plugins, sus APIs y recursos de producto, el README, la licencia y los avisos. Los includes compartidos se conservan como dependencias de compilación y los logs quedan fuera del ZIP.
+- **Distribución** los ZIP nuevos usan el prefijo `l4d2-competitive-rework-override-` en los mismos canales. El instalador incluye las fuentes de los 15 plugins, sus APIs y recursos de producto, el README, la licencia y los avisos. Los includes compartidos se conservan como dependencias de compilación y los logs quedan fuera del ZIP.
 
 ### Corregido
 

@@ -13,7 +13,7 @@ make validate-artifact
 | Fase | Resultado |
 | --- | --- |
 | `deps-smx` | Descarga el SDK y el compilador de SourceMod en `.deps/smx/`. |
-| `build-smx` | Compila los 14 plugins y prepara sus fuentes y recursos en `.build/smx/`. El log queda en `.build/build-smx-compile.log`. |
+| `build-smx` | Compila los 15 plugins y prepara sus fuentes y recursos en `.build/smx/`. El log queda en `.build/build-smx-compile.log`. |
 | `package-smx` | Valida y prepara el árbol instalable en `.build/package-smx/`. |
 | `release` | Prepara `dist/sourcemod/artifact/` y genera el ZIP local validado en `dist/release/`. |
 | `validate-artifact` | Comprueba rutas, contenido, avisos y cabeceras SMX del árbol final. |
