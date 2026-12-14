@@ -11,6 +11,7 @@
 - [`caster_assister`](caster-assister/README.md)
 - [`caster_system`](caster-system/README.md)
 - [`l4d2_character_fix`](l4d2-character-fix/README.md)
+- [`l4d2_fix_changelevel`](l4d2-fix-changelevel/README.md)
 - [`l4d2_fix_team_shuffle`](l4d2-fix-team-shuffle/README.md)
 - [`l4d2_hybrid_scoremod`](l4d2-hybrid-scoremod/README.md)
 - [`l4d_boss_percent`](l4d-boss-percent/README.md)

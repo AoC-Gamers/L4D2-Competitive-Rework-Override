@@ -2,6 +2,7 @@
 
 El [texto de GPL v3](LICENSE) se conserva de [L4D2-Competitive-Rework](https://github.com/SirPlease/L4D2-Competitive-Rework/blob/85139a242fafc913add3862c7066880b0ed9b991/LICENSE). Acompaña las adaptaciones de esta distribución. Los aportes de AoC se identifican en el historial Git. Cada plugin conserva los créditos de los autores previos en su fuente. Las condiciones particulares de terceros se mantienen donde corresponda.
 
+- `l4d2_fix_changelevel.sp` adapta [Fix Changelevel 1.3 de Lux y Forgetest](https://github.com/SirPlease/L4D2-Competitive-Rework/blob/85139a242fafc913add3862c7066880b0ed9b991/addons/sourcemod/scripting/l4d2_fix_changelevel.sp). AoC añade el registro de la biblioteca opcional.
 - `autopause.sp` y `include/readyup.inc` conservan los avisos GPL v3 o posterior. La autoría y las condiciones de las respectivas cabeceras siguen aplicándose.
 - `readyup.sp` y sus módulos, `spechud`, `l4d2_hybrid_scoremod` y los demás overrides bajo `addons/sourcemod/scripting/` conservan su procedencia del proyecto competitivo y los créditos de sus módulos. Las variantes de traducción derivadas de upstream conservan esa atribución.
 - Los includes de Left4DHooks, BuiltinVotes, Confogl y `l4d2lib.inc` conservan sus avisos y excepciones originales en el repositorio. Se usan para compilar.
