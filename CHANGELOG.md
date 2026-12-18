@@ -16,6 +16,7 @@
 
 ### Corregido
 
+- **Distribución** actualiza `channel/develop` y `channel/latest` al commit de cada ZIP tras verificar su SHA-256.
 - **Team Shuffle** respeta los bots reservados por jugadores AFK y evita intentar una segunda entrada al equipo Survivor cuando falla la toma de un bot.
 - **Vote Poll Fix** se instala en `plugins/fixes/` para reemplazar el binario que carga `generalfixes.cfg`.
 - **ReadyUp** resuelve la capacidad del panel con `mv_maxplayers`, luego `sv_maxplayers` y finalmente `GetMaxHumanPlayers()`.
