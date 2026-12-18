@@ -50,6 +50,11 @@ Las pull requests terminan con el ZIP como artefacto de Actions.
 | `main` | `channel/latest` | `l4d2-competitive-rework-override-latest.zip` |
 | `develop` | `channel/develop` | `l4d2-competitive-rework-override-develop.zip` |
 
+La rama y su tag comparten la misma cola de publicación. Si la rama ya avanzó,
+el workflow descarta el candidato anterior. Para cada canal, compara el SHA-256
+del ZIP descargado de Actions y el del archivo publicado en GitHub Releases con
+el calculado al empaquetar. Solo entonces mueve el tag al commit del ZIP.
+
 ## Pruebas del producto
 
 La integración de upstream del 20 de noviembre de 2026 compiló los 14 plugins con SourceMod 1.12 sin warnings. También pasó el validador y se verificó la integridad del ZIP y el formato de las frases modificadas. La prueba en SRCDS sigue pendiente para ReadyUp en Coop, Versus y Scavenge, las respuestas de consola y RCON, los porcentajes de Dark Carnival: Remix y la transición a live con espectadores.

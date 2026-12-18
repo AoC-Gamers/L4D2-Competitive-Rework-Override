@@ -14,8 +14,11 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: sourcemod-build-${{ github.ref }}
-  cancel-in-progress: true
+  # A branch and its rolling tag share a publisher. Never interrupt an upload.
+  group: >-
+    sourcemod-build-${{ github.ref == 'refs/tags/channel/develop' && 'refs/heads/develop' ||
+      github.ref == 'refs/tags/channel/latest' && 'refs/heads/main' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -117,6 +120,7 @@ jobs:
     outputs:
       basename: ${{ steps.artifact.outputs.basename }}
       release-tag: ${{ steps.artifact.outputs.release_tag }}
+      sha256: ${{ steps.archive.outputs.sha256 }}
 
     steps:
       - name: Check out repository
@@ -160,11 +164,14 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Create and validate SourceMod ZIP
+        id: archive
         env:
           RELEASE_BASENAME: ${{ steps.artifact.outputs.basename }}
         run: |
           make release PYTHON=python3
           make validate-artifact PYTHON=python3
+          checksum=$(sha256sum "dist/release/$RELEASE_BASENAME.zip")
+          echo "sha256=${checksum%% *}" >> "$GITHUB_OUTPUT"
 
       - name: Upload release zip
         uses: actions/upload-artifact@v6
@@ -188,11 +195,57 @@ jobs:
           name: ${{ needs.package.outputs.basename }}
           path: dist/release
 
+      - name: Check ZIP and channel source branch
+        id: candidate
+        working-directory: dist/release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.package.outputs.release-tag }}
+          ARCHIVE: ${{ needs.package.outputs.basename }}.zip
+          SHA256: ${{ needs.package.outputs.sha256 }}
+        shell: bash
+        run: |
+          printf '%s  %s\n' "$SHA256" "$ARCHIVE" | sha256sum --check -
+          case "$RELEASE_TAG" in
+            channel/develop) branch=develop ;;
+            channel/latest)  branch=main ;;
+            *) exit 0 ;;
+          esac
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$branch" --jq .object.sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "::notice::Skipping superseded $branch build $GITHUB_SHA"
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "channel=${RELEASE_TAG#channel/}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish release asset
+        if: steps.candidate.outputs.stale != 'true'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.package.outputs.release-tag }}
+          target_commitish: ${{ github.sha }}
           files: dist/release/${{ needs.package.outputs.basename }}.zip
           fail_on_unmatched_files: true
           draft: false
           prerelease: false
+
+      - name: Align the channel tag with the published ZIP
+        if: steps.candidate.outputs.channel != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ steps.candidate.outputs.channel }}
+          ARCHIVE: ${{ needs.package.outputs.basename }}.zip
+          SHA256: ${{ needs.package.outputs.sha256 }}
+        shell: bash
+        run: |
+          digest=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/channel%2F$CHANNEL" |
+            jq -er --arg name "$ARCHIVE" '.assets[] | select(.name == $name) | .digest')
+          if [[ "$digest" != "sha256:$SHA256" ]]; then
+            echo "::error::Published ZIP differs from the verified candidate"
+            exit 1
+          fi
+          tag=$(gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/channel/$CHANNEL" \
+            -f sha="$GITHUB_SHA" -F force=true --jq .object.sha)
+          test "$tag" = "$GITHUB_SHA"
+          echo "channel/$CHANNEL = $tag ($ARCHIVE)"
