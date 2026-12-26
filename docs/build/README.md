@@ -58,3 +58,13 @@ el calculado al empaquetar. Solo entonces mueve el tag al commit del ZIP.
 ## Pruebas del producto
 
 La integración de upstream del 20 de noviembre de 2026 compiló los 14 plugins con SourceMod 1.12 sin warnings. También pasó el validador y se verificó la integridad del ZIP y el formato de las frases modificadas. La prueba en SRCDS sigue pendiente para ReadyUp en Coop, Versus y Scavenge, las respuestas de consola y RCON, los porcentajes de Dark Carnival: Remix y la transición a live con espectadores.
+
+## Caché local de SourceMod en Linux
+
+`make deps-smx` comparte los paquetes por SHA-256 en
+`${XDG_CACHE_HOME:-$HOME/.cache}/sourcemod`.
+Cada preparación consulta el origen de la rama móvil. Si el servidor confirma el ETag y el SHA-256 local coincide, se reutiliza la descarga. Cada proyecto recibe una copia privada de los compiladores y los includes en la ruta habitual.
+
+Para cambiar de ubicación, define `SMX_CACHE_DIR` con una ruta absoluta
+externa al proyecto. Usa `make deps-smx SMX_CACHE_DIR=off` para seguir
+el flujo anterior. La caché local no participa en CI.

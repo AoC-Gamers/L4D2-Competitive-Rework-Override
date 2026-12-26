@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Desarrollo
+
+- En Linux local, `make deps-smx` reutiliza una caché compartida de paquetes de SourceMod.
+
 ### Añadido
 
 - **Fix Changelevel** anuncia `l4d2_fix_changelevel` para que otros plugins detecten el fix sin recorrer los plugins cargados.
