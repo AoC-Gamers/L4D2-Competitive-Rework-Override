@@ -28,6 +28,10 @@ def main() -> int:
     archive_path = deps_dir / f"sourcemod-{platform}.{archive_suffix}"
     url = f"https://www.sourcemod.net/latest.php?os={platform}&version={args.version}"
 
+    import smx_cache
+    if smx_cache.enabled(platform):
+        smx_cache.install(url, work_dir)
+        return 0
     if work_dir.exists():
         shutil.rmtree(work_dir)
     deps_dir.mkdir(parents=True, exist_ok=True)
